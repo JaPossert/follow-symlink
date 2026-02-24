@@ -117,6 +117,11 @@ The daemon patches wrapper scripts too, so the `# source:` comment and `exec` pa
 exec "/your/project/path/tool.sh" "$@"
 ```
 
+## Behavior notes
+
+- **There is a short delay** (typically 1–5 seconds) between a folder move and the symlink update. This is the time needed to scan `SYMLINK_SEARCH_ROOT` for affected symlinks. On a large home directory the scan can take a few seconds — this is normal and expected.
+- The daemon stays running between events; only the scan is slow, not the detection.
+
 ## Limitations
 
 - **Moves out of watched directories** (e.g. to an external drive) produce only a `MOVED_FROM` event — destination stays unknown, so those are logged and skipped
