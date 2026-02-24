@@ -61,7 +61,7 @@ update_symlinks() {
         fi
 
         if [[ "$target" == "$old_path" ]]; then
-            (( found++ ))
+            (( ++found ))
             if $DRY_RUN; then
                 log DRY "Would update: $link → $new_path"
             else
@@ -70,7 +70,7 @@ update_symlinks() {
             fi
 
         elif [[ "$target" == "$old_path/"* ]]; then
-            (( found++ ))
+            (( ++found ))
             local suffix="${target#"$old_path"}"
             local updated="${new_path}${suffix}"
             if $DRY_RUN; then
@@ -83,7 +83,9 @@ update_symlinks() {
 
     done < <(find "$SYMLINK_SEARCH_ROOT" -maxdepth 10 -type l -print0 2>/dev/null)
 
-    (( found == 0 )) && log INFO "No symlinks pointed to '$old_path' — nothing to update"
+    if (( found == 0 )); then
+        log INFO "No symlinks pointed to '$old_path' — nothing to update"
+    fi
 }
 
 update_wrappers() {
@@ -101,7 +103,7 @@ update_wrappers() {
             [[ -r "$file" ]] || continue
 
             if grep -qF "$old_path" "$file" 2>/dev/null; then
-                (( found++ ))
+                (( ++found ))
                 if $DRY_RUN; then
                     log DRY "Would patch wrapper: $file"
                 else
@@ -113,7 +115,9 @@ update_wrappers() {
         done < <(find "$dir" -maxdepth 1 -type f -print0 2>/dev/null)
     done
 
-    (( found == 0 )) && log INFO "No wrapper scripts referenced '$old_path' — nothing to patch"
+    if (( found == 0 )); then
+        log INFO "No wrapper scripts referenced '$old_path' — nothing to patch"
+    fi
 }
 
 on_move() {
