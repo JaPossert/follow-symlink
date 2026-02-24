@@ -1,5 +1,7 @@
 # follow-symlink
 
+**https://github.com/JaPossert/follow-symlink**
+
 An event-driven daemon for Linux that watches directories for folder moves and automatically updates any symlinks or wrapper scripts pointing to the moved paths.
 
 No manual re-linking. No broken references. Runs as a systemd user service.
