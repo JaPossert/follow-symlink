@@ -1,0 +1,5 @@
+# Ignore personal config (use follow-symlink.conf.example as template)
+code/follow-symlink.conf
+
+# Logs
+*.log

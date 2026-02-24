@@ -1,0 +1,12 @@
+[Unit]
+Description=follow-symlink — auto-updates symlinks when watched folders move
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/follow-symlink
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

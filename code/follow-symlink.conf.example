@@ -1,0 +1,25 @@
+# follow-symlink.conf
+# Copy to ~/.config/follow-symlink/follow-symlink.conf and edit.
+# Restart the service after changes:
+#   systemctl --user restart follow-symlink
+
+# Directories to watch for move events (recursive).
+# Use the smallest scope that covers your actual workflow.
+WATCH_DIRS=(
+    "$HOME/Documents"
+    "$HOME/Projects"
+)
+
+# Root under which to scan for symlinks to update.
+# $HOME catches anything in your home directory.
+SYMLINK_SEARCH_ROOT="$HOME"
+
+# Directories to scan for wrapper scripts to patch.
+# Wrapper scripts are plain files (not symlinks) containing an exec path.
+WRAPPER_DIRS=("$HOME/.local/bin")
+
+# Log file
+LOG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/follow-symlink/follow-symlink.log"
+
+# Max log lines before rotation
+MAX_LOG_LINES=2000
