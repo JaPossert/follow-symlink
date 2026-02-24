@@ -154,10 +154,10 @@ declare -A pending_moves
 
 while IFS=' ' read -r event cookie path; do
     case "$event" in
-        MOVED_FROM)
+        MOVED_FROM|MOVED_FROM,ISDIR)
             pending_moves["$cookie"]="$path"
             ;;
-        MOVED_TO)
+        MOVED_TO|MOVED_TO,ISDIR)
             if [[ -n "${pending_moves[$cookie]+x}" ]]; then
                 on_move "${pending_moves[$cookie]}" "$path"
                 unset "pending_moves[$cookie]"
